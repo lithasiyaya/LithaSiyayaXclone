@@ -1,0 +1,575 @@
+/* =========================
+   THEME VARIABLES
+========================= */
+:root {
+  --bg: #ffffff;
+  --text: #000000;
+  --secondary-text: #555555;
+  --border: rgb(211, 211, 211);
+  --hover: rgb(214, 214, 214);
+  --button-bg: black;
+  --button-text: white;
+  --accent: #1d9bf0;
+}
+
+/* Dark theme */
+body.dark-mode {
+  --bg: #0f1419;
+  --text: #ffffff;
+  --secondary-text: #8b98a5;
+  --border: #2f3336;
+  --hover: #16181c;
+  --button-bg: #1d9bf0;
+  --button-text: #ffffff;
+  --accent: #1d9bf0;
+}
+
+/* =========================
+   ORIGINAL CSS (with theme variables)
+========================= */
+* {
+  font-size: 14px;
+  font-family: TwitterChirp, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+body {
+  display: flex;
+  justify-content: center;
+  background: var(--bg);
+  color: var(--text);
+}
+
+@media (pointer: fine) {
+  body { cursor: none; }
+  .custom-cursor { display: block; }
+}
+@media (pointer: coarse) {
+  .custom-cursor { display: none !important; }
+}
+
+/* =========================
+   CUSTOM CURSOR (Feature 1 & 2)
+========================= */
+.custom-cursor {
+  position: fixed;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  pointer-events: none;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  transition: transform 0.15s ease-out, width 0.2s ease, height 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+  z-index: 9999;
+  mix-blend-mode: difference;
+  opacity: 0;
+}
+
+.custom-cursor.cursor-visible {
+  opacity: 1;
+}
+
+/* Feature 2: cursor grows on clickable elements */
+.custom-cursor.cursor-hover {
+  width: 32px;
+  height: 32px;
+  background: var(--accent);
+  mix-blend-mode: normal;
+  opacity: 0.85;
+}
+
+/* Sidebar Structure */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  width: 260px;
+  flex-shrink: 0;
+  height: 100vh;
+  margin-left: auto;
+  border-right: solid 1px var(--border);
+  position: sticky;
+}
+.X-Logo {
+  width: 34px;
+  height: 34px;
+  padding: 10px;
+}
+
+#Account {
+  margin-top: auto;
+  margin-bottom: 25px;
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  border-radius: 15px;
+  gap: 10px;
+  color: var(--text);
+}
+.sidebar-item:hover{
+  background-color: var(--hover);
+}
+.sidebar-item p {
+  font-size: 20px;
+  margin: 0;
+}
+[id="sidebar-icon"] {
+  width: 24px;
+  height: 24px;
+  color: var(--text);
+}
+.sidebar-item svg {
+  fill: var(--text) ;
+}
+.post-actions svg{
+  fill: var(--text) ;
+
+}
+
+#post-button {
+  height: 52px;
+  width: 233px;
+  border-radius: 25px;
+  border: none;
+  background-color: var(--button-bg);
+  color: var(--button-text);
+}
+
+/* main section */
+
+.main-section {
+  width: 40%;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  max-width: 100%;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+}
+
+
+.feed-filter {
+  display: flex;
+  position: sticky;
+  top: 0;
+  height: 52px;
+  opacity: 40%;
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--border);
+  z-index: 10;
+}
+
+/* Tabs */
+.feed-filter span {
+  flex: 1; /* equal width */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+  opacity: 0.6; /* low opacity default */
+  transition: all 0.2s ease;
+  color: var(--text);
+}
+
+/* Hover effect */
+.feed-filter span:hover {
+  background-color: rgba(29, 155, 240, 0.08);
+  opacity: 1;
+}
+
+/* Active tab */
+.feed-filter span.active {
+  opacity: 1;
+  color: var(--text);
+}
+
+/* Blue underline */
+.feed-filter span.active::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 30%;
+  width: 40%;
+  height: 4px;
+  background-color: var(--accent);
+  border-radius: 4px;
+}
+
+
+/* post section */
+.post-section {
+  border-bottom: solid 1px var(--border);
+}
+.username {
+  font-weight: bold;
+}
+.verification {
+  width: 19px;
+  height: 19px;
+}
+.post-text {
+  display: flex;
+  align-items: center;
+  gap: 2%;
+  margin-left: 5%;
+}
+.post-text p {
+  font-size: 20px;
+  color: var(--text);
+}
+.media-buttons {
+  display: flex;
+  flex-direction: row;
+  margin-left: 10%;
+  margin-bottom: 10px;
+}
+.media-buttons button {
+  align-items: flex-end;
+}
+
+#media_button {
+  padding-top: 20px;
+  width: 24px;
+  height: 24px;
+  margin-left: 10px;
+  margin-right: 10px;
+  color: var(--text);
+}
+#tweet {
+  margin-left: auto;
+  margin-right: 40px;
+  width: 80px;
+  border-radius: 25px;
+  border: none;
+  color: var(--button-text);
+  background-color: var(--button-bg);
+}
+
+.line-break {
+  height: 10px;
+  background-color: rgb(206, 206, 206);
+}
+
+/* searchbar & news-feed  */
+
+.media-section {
+  width: 400px;
+  height: 100vh;              
+  overflow-y: auto;          
+  border-left: solid 1px var(--border);
+  position: sticky;
+  top: 0; 
+  margin-right: auto;                   
+}
+.search-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--bg);
+  padding: 10px 0;
+}
+input {
+  border-top-right-radius: 20px;
+  border-bottom-right-radius: 20px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-left: none;
+  width: 300px;
+  background-color: var(--bg);
+  color: var(--text);
+}
+#search-button {
+  display: flex;
+  height: 34px;
+  width: 34px;
+  border-top-left-radius: 20px;
+  border-bottom-left-radius: 20px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-right: none;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+/* Tweet Feed  */
+.feed {
+  flex: 1;
+  overflow-y: auto;
+  /* padding-top: 10px; */
+  height: 100vh;
+  width: 100%;
+}
+
+.feed::-webkit-scrollbar {
+  width: 6px;
+}
+
+.feed::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+.post {
+  padding-bottom: 10px;
+  border-bottom: solid 1px var(--border);
+}
+.user-metadata {
+  display: flex;
+  font-size: 15px;
+  align-items: center;
+  gap: 5px;
+  color: var(--secondary-text);
+}
+.user-nametag {
+  display: flex;
+  height: 25px;
+}
+
+.post-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+  cursor: pointer;
+}
+.post-details {
+  display: flex;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.post-account img {
+  height: 40px;
+  width: 40px;
+  border-radius: 50%;
+}
+
+.post-details {
+  margin-left: 50px;
+  margin-right: 50px;
+}
+
+/* Center Video */
+.post-media {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 5px;
+  max-width: 100%;
+  min-width: 0; /* allows flex child to shrink below content size */
+  overflow: hidden;
+}
+
+.post-media img {
+  width: 100%;
+  max-width: 100%;
+  max-height: min(70vh, 600px); /* scales with viewport, cap at 600px */
+  height: auto;
+  object-fit: contain;
+  border-radius: 16px;
+  display: block;
+}
+.twitter-tweet {
+  width: 100% !important;
+  margin: 0 !important;
+}
+
+.post-media video {
+  width: 100%;
+  max-width: 100%;
+  max-height: min(70vh, 500px);
+  aspect-ratio: 16/9;
+  object-fit: contain;
+  border-radius: 16px;
+  margin: auto;
+}
+
+/* Center Post Interactions */
+.post-interactions {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin: 12px auto 0;
+  width: 80%;
+}
+
+.interaction {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: gray;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.interaction:hover {
+  color: var(--accent);
+}
+
+.tweet-wrapper {
+  border-radius: 16px;
+  overflow: hidden; /* THIS is the key */
+}
+
+.asset {
+  max-width: 560px;
+}
+.asset img {
+  max-width: 560px;
+  border-radius: 15px;
+}
+
+.heading {
+  display: flex;
+  gap: 10px;
+}
+.heading h2 {
+  font-size: 20px;
+  color: var(--text);
+}
+.subscription-box {
+  padding: 20px;
+  margin: 20px;
+  justify-content: center;
+  align-items: center;
+  border: solid 1px var(--border);
+  border-radius: 10px;
+  background-color: var(--bg);
+}
+.subscribe-section p {
+  margin-top: none;
+  color: var(--text);
+}
+.discount {
+  padding: 4px 8px 4px 8px;
+  border-radius: 18px;
+  height: 30px;
+  font-size: 14px;
+  margin-top: auto;
+  margin-bottom: auto;
+  border: 0.4px solid lightgreen;
+  background-color: lightgreen;
+  color: var(--text);
+}
+.sub-box {
+  width: auto;
+  height: 34px;
+  padding-left: 16px;
+  padding-right: 16px;
+  border-radius: 18px;
+  border: none;
+  background-color: var(--button-bg);
+  color: var(--button-text);
+  font-weight: 700;
+}
+.user-post-avatar {
+  height: 40px;
+  width: 40px;
+  border-radius: 50%;
+}
+.Who-to-follow {
+  display: flex;
+  flex-direction: column;
+  border: solid 1px var(--border);
+  margin: 20px;
+  border-radius: 10px;
+  background-color: var(--bg);
+}
+.Who-to-follow h1 {
+  margin-left: 20px;
+  font-size: 20px;
+  color: var(--text);
+}
+.account-to-follow {
+  display: flex;
+  gap: 10px;
+  padding: 20px 20px 20px 0px;
+  margin-left: 20px;
+  margin-right: 20px;
+}
+.follow-button {
+  margin-left: auto;
+  height: 32px;
+  border-radius: 18px;
+  border: none;
+  background-color: var(--button-bg);
+  color: var(--button-text);
+  padding-left: 16px;
+  padding-right: 16px;
+}
+.Show-more {
+  display: flex;
+  height: 52px;
+  width: auto;
+  align-items: center;
+  padding-left: 10px;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--accent);
+}
+.Show-more-2 {
+  display: flex;
+  height: 52px;
+  width: auto;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--accent);
+  border-bottom:  solid 1px var(--border); 
+  border-top:  solid 1px var(--border); 
+}
+.trend {
+  display: flex;
+  justify-content: space-between;
+  margin-left: 20px;
+  margin-right: 20px;
+  padding: 10px;
+}
+.trend-topic {
+  display: flex;
+  flex-direction: column;
+  color: var(--text);
+}
+
+.Whats-Happening {
+  display: flex;
+  flex-direction: column;
+  border: solid 1px var(--border);
+  margin: 20px;
+  border-radius: 10px;
+  background-color: var(--bg);
+}
+.Whats-Happening h1 {
+  margin-left: 20px;
+  color: var(--text);
+}
+
+/* footer nav section  */
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;           /* Allows wrapping */
+  gap: 8px 12px;             /* Row gap + column gap */
+  padding: 16px;
+  font-size: 13px;
+  color: var(--secondary-text);  
+  line-height: 1.6;
+}
+
+.foot-nav {
+  cursor: pointer;
+  transition: color 0.2s ease;
+  color: var(--secondary-text);
+}
+
+.foot-nav:hover {
+  text-decoration: underline;
+  color: var(--text);
+}
